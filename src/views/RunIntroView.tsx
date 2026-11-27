@@ -52,7 +52,7 @@ export function RunIntroView({
   const estimate = formatEstimate(card.estimatedMinutes);
 
   return (
-    <div className="min-h-dvh pb-40">
+    <div className="elder-theme min-h-dvh pb-40">
       <header className="mx-auto flex w-full max-w-xl items-center justify-between px-5 pt-safe sm:px-6 sm:pt-8">
         <button
           type="button"

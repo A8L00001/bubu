@@ -135,17 +135,15 @@ export function PhoneDemo() {
                     长辈模式
                   </span>
                 </div>
-                <div className="mt-2.5 flex gap-1" aria-hidden="true">
+                <div className="mt-2.5 flex items-center gap-1" aria-hidden="true">
                   {DEMO_STEPS.map((item, itemIndex) => (
                     <span
                       key={item.id}
                       className={cx(
-                        'h-1.5 flex-1 rounded-full transition-colors duration-300',
-                        itemIndex < index
-                          ? 'bg-green'
-                          : itemIndex === index
-                            ? 'bg-green/60'
-                            : 'bg-line',
+                        'flex-1 rounded-full transition-colors duration-300',
+                        itemIndex === index ? 'h-3 bg-green' : 'h-1.5',
+                        itemIndex < index && 'bg-green',
+                        itemIndex > index && 'bg-progress-todo',
                       )}
                     />
                   ))}
@@ -157,7 +155,7 @@ export function PhoneDemo() {
                   <p className="text-[28px] font-semibold leading-[1.25] tracking-tight text-ink">
                     {step.title}
                   </p>
-                  <p className="mt-3 rounded-2xl bg-green-soft/70 px-3.5 py-3 text-[18px] leading-[1.6] text-ink/85">
+                  <p className="mt-3 rounded-2xl border border-green-200 border-l-4 border-l-green bg-green-soft px-3.5 py-3 text-[18px] leading-[1.6] text-ink">
                     {step.hint}
                   </p>
                 </div>
@@ -167,7 +165,7 @@ export function PhoneDemo() {
                     type="button"
                     onClick={openHelp}
                     className={cx(
-                      'flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl border border-amber-line bg-amber-soft/80 text-[18px] font-medium text-amber transition-colors hover:border-amber/40',
+                      'flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl border border-1.5 border-amber-border bg-amber-soft text-[18px] font-semibold text-amber transition-colors hover:bg-amber-hover',
                       FOCUS_RING,
                     )}
                   >
@@ -178,7 +176,7 @@ export function PhoneDemo() {
                     type="button"
                     onClick={() => goTo(isLast ? 0 : index + 1)}
                     className={cx(
-                      'flex min-h-[64px] w-full items-center justify-center gap-2 rounded-2xl text-[18px] font-semibold text-white shadow-button transition-colors',
+                      'flex min-h-[64px] w-full items-center justify-center gap-2 rounded-2xl border border-1.5 border-control-border text-[18px] font-semibold text-white shadow-button transition-colors',
                       isLast ? 'bg-green-deep hover:bg-green' : 'bg-green hover:bg-green-deep',
                       FOCUS_RING,
                     )}
@@ -227,18 +225,25 @@ export function PhoneDemo() {
                   <p className="text-[13px] font-medium text-amber">
                     {helpLevel === 1 ? 'L1 · 轻提示' : helpLevel === 2 ? 'L2 · 详细说明' : 'L3 · 联系家人'}
                   </p>
-                  <div className="mt-2 flex min-h-[140px] items-center rounded-2xl bg-green-soft/70 px-3.5 py-3">
+                  <div
+                    className={cx(
+                      'mt-2 flex min-h-[140px] items-center rounded-2xl border px-3.5 py-3',
+                      helpLevel === 3
+                        ? 'border-peach bg-peach/60'
+                        : 'border-green-200 border-l-4 border-l-green bg-green-soft',
+                    )}
+                  >
                     {helpLevel === 1 ? (
-                      <p className="text-[18px] leading-[1.6] text-ink/85">{HELP_STEP.hint}</p>
+                      <p className="text-[18px] leading-[1.6] text-ink">{HELP_STEP.hint}</p>
                     ) : null}
                     {helpLevel === 2 ? (
-                      <p className="text-[18px] leading-[1.6] text-ink/85">{HELP_STEP.detailHint}</p>
+                      <p className="text-[18px] leading-[1.6] text-ink">{HELP_STEP.detailHint}</p>
                     ) : null}
                     {helpLevel === 3 ? (
                       <div className="flex items-center gap-3">
                         <span
                           aria-hidden="true"
-                          className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-surface text-[20px] font-semibold text-green shadow-sm"
+                          className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-peach text-[20px] font-semibold text-ink shadow-sm"
                         >
                           {CONTACT.name.slice(0, 1)}
                         </span>
@@ -273,7 +278,7 @@ export function PhoneDemo() {
                         type="button"
                         onClick={closeHelp}
                         className={cx(
-                          'flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl bg-green text-[18px] font-semibold text-white shadow-button transition-colors hover:bg-green-deep',
+                          'flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl border border-1.5 border-control-border bg-green text-[18px] font-semibold text-white shadow-button transition-colors hover:bg-green-deep',
                           FOCUS_RING,
                         )}
                       >
@@ -284,7 +289,7 @@ export function PhoneDemo() {
                         type="button"
                         onClick={() => setHelpLevel(helpLevel + 1)}
                         className={cx(
-                          'flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border border-line bg-surface text-[16px] font-medium text-ink transition-colors hover:border-green/35',
+                          'flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border border-1.5 border-control-border bg-surface text-[16px] font-medium text-ink transition-colors hover:bg-paper',
                           FOCUS_RING,
                         )}
                       >
@@ -297,7 +302,7 @@ export function PhoneDemo() {
                         type="button"
                         onClick={() => setDialNote(true)}
                         className={cx(
-                          'flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl bg-green text-[18px] font-semibold text-white shadow-button transition-colors hover:bg-green-deep',
+                          'flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl border border-1.5 border-control-border bg-green text-[18px] font-semibold text-white shadow-button transition-colors hover:bg-green-deep',
                           FOCUS_RING,
                         )}
                       >
@@ -308,7 +313,7 @@ export function PhoneDemo() {
                         type="button"
                         onClick={handleCopyHelp}
                         className={cx(
-                          'flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border border-line bg-surface text-[16px] font-medium text-ink transition-colors hover:border-green/35',
+                          'flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border border-1.5 border-control-border bg-surface text-[16px] font-medium text-ink transition-colors hover:bg-paper',
                           FOCUS_RING,
                         )}
                       >

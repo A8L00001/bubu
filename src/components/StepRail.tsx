@@ -18,8 +18,9 @@ export function StepDot({
       className={cx(
         'grid h-7 w-7 shrink-0 place-items-center rounded-full border text-[12px] font-medium tabular-nums transition-colors',
         state === 'done' && 'border-green bg-green text-white',
-        state === 'current' && 'border-green bg-surface text-green ring-4 ring-green/10',
-        state === 'todo' && 'border-line bg-surface text-muted',
+        state === 'current' &&
+          'border-green bg-surface text-green ring-2 ring-green/50',
+        state === 'todo' && 'border-progress-todo bg-surface text-muted',
         className,
       )}
     >
@@ -71,10 +72,8 @@ export function StepRail({
                 compact ? 'h-5 w-5 text-[10px]' : 'h-7 w-7 text-[12px]',
                 done && 'border-green bg-green text-white',
                 active &&
-                  (compact
-                    ? 'border-green bg-green-soft text-green'
-                    : 'border-green bg-surface text-green ring-4 ring-green/10'),
-                !done && !active && 'border-line bg-surface text-muted',
+                  'border-green bg-surface text-green ring-2 ring-green/50',
+                !done && !active && 'border-progress-todo bg-surface text-muted',
               )}
             >
               {done ? (
@@ -88,7 +87,7 @@ export function StepRail({
                 aria-hidden="true"
                 className={cx(
                   'mx-1.5 min-w-[6px] flex-1 border-t border-dashed',
-                  done ? 'border-green/40' : 'border-line',
+                  done ? 'border-green/40' : 'border-progress-todo',
                 )}
               />
             ) : null}

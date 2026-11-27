@@ -108,7 +108,7 @@ export function RunStepView({ cardId, index, navigate }: RunStepViewProps) {
   };
 
   return (
-    <div className="min-h-dvh pb-64">
+    <div className="elder-theme min-h-dvh pb-64">
       <header className="sticky top-0 z-20 border-b border-line bg-paper">
         <div className="mx-auto flex w-full max-w-xl items-center justify-between gap-3 px-5 pt-safe sm:px-6">
           <button
@@ -159,7 +159,7 @@ export function RunStepView({ cardId, index, navigate }: RunStepViewProps) {
               toggleSpeech(`第 ${index + 1} 步。${step.title}。${fallbackHint(step)}`, setSpeaking)
             }
             aria-pressed={speaking}
-            className="mt-4 inline-flex min-h-14 items-center gap-2 rounded-full border border-green/30 bg-green-soft/60 px-5 text-[18px] font-medium text-green-deep transition-colors hover:border-green/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green/40"
+            className="mt-4 inline-flex min-h-14 items-center gap-2 rounded-full border border-1.5 border-control-border bg-green-soft/60 px-5 text-[18px] font-medium text-green-deep transition-colors hover:bg-green-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green/40"
           >
             {speaking ? (
               <VolumeX size={20} aria-hidden="true" />
@@ -190,7 +190,7 @@ export function RunStepView({ cardId, index, navigate }: RunStepViewProps) {
               type="button"
               onClick={() => setPhotoOpen(true)}
               aria-label="放大照片提示"
-              className="mt-2 block w-full overflow-hidden rounded-2xl border border-line bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green/40"
+              className="mt-2 block w-full overflow-hidden rounded-2xl border border-1.5 border-control-border bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green/40"
             >
               <img
                 src={step.photo}

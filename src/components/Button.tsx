@@ -8,14 +8,14 @@ const BASE =
   'inline-flex select-none items-center justify-center gap-2 rounded-control font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green/40 focus-visible:ring-offset-2 focus-visible:ring-offset-paper active:scale-[0.98] active:duration-100 disabled:cursor-not-allowed disabled:opacity-50';
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-green text-white shadow-button hover:bg-green-deep',
+  primary: 'border border-1.5 border-control-border bg-green text-white shadow-button hover:bg-green-deep',
   secondary:
-    'border border-line bg-surface text-ink shadow-lift hover:border-green/30 hover:bg-paper',
+    'border border-1.5 border-control-border bg-surface text-ink shadow-lift hover:bg-paper',
   ghost: 'text-ink/80 hover:bg-ink/5 active:bg-ink/10',
   amber:
-    'border border-amber-line bg-amber-soft text-amber hover:border-amber/40',
+    'border border-1.5 border-amber-border bg-amber-soft text-amber hover:bg-amber-hover',
   danger:
-    'border border-rose-line bg-surface text-rose hover:bg-rose-soft',
+    'border border-1.5 border-control-border bg-surface text-rose hover:bg-rose-soft',
 };
 
 const SIZES: Record<ButtonSize, string> = {

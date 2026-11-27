@@ -18,7 +18,7 @@ export function ElderPickerView({ navigate }: { navigate: (path: string) => void
   const completions = listCompletions();
 
   return (
-    <div className="mx-auto min-h-dvh w-full max-w-xl px-5 pb-12 pt-5 sm:px-6 sm:pt-8">
+    <div className="elder-theme mx-auto min-h-dvh w-full max-w-xl px-5 pb-12 pt-5 sm:px-6 sm:pt-8">
       <div className="flex items-center justify-between">
         <button
           type="button"
@@ -67,7 +67,7 @@ export function ElderPickerView({ navigate }: { navigate: (path: string) => void
                 <button
                   type="button"
                   onClick={() => navigate(`/run/${card.id}`)}
-                  className="group w-full rounded-card border border-line bg-surface p-5 text-left shadow-sm transition-[border-color,box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-green/35 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green/40 sm:p-6"
+                  className="group w-full rounded-card border border-1.5 border-control-border bg-surface p-5 text-left shadow-sm transition-[border-color,box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-green/35 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green/40 sm:p-6"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">

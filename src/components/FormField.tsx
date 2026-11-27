@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { cx } from '../lib/cx';
 
 export const inputClass =
-  'w-full rounded-xl border border-line bg-paper px-4 py-3 text-[17px] leading-relaxed text-ink placeholder:text-muted/70 transition-[background-color,border-color,box-shadow] focus:border-green focus:bg-surface focus:outline-none focus:ring-2 focus:ring-green/20';
+  'w-full rounded-xl border border-1.5 border-control-border bg-paper px-4 py-3 text-[17px] leading-relaxed text-ink placeholder:text-muted/70 transition-[background-color,border-color,box-shadow] focus:border-green focus:bg-surface focus:outline-none focus:ring-2 focus:ring-green/20';
 
 export const inputErrorClass =
   'border-rose/50 focus:border-rose focus:ring-rose/15';

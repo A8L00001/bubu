@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { hex, readTokens } from '../../scripts/check-contrast.ts';
 
 function publicFile(relative: string): Buffer {
   return fs.readFileSync(new URL(`../../public/${relative}`, import.meta.url));
@@ -38,8 +39,8 @@ describe('PWA 配置', () => {
     expect(manifest.scope).toBe('./');
     expect(manifest.display).toBe('standalone');
     expect(manifest.lang).toBe('zh-CN');
-    expect(manifest.theme_color).toBe('#3F6B50');
-    expect(manifest.background_color).toBe('#FAF6EE');
+    expect(manifest.theme_color).toBe(hex(readTokens().base.green));
+    expect(manifest.background_color).toBe(hex(readTokens().base.paper));
   });
 
   it('manifest 提供 192 / 512 / maskable 图标', () => {

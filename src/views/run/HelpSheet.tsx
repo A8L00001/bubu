@@ -242,10 +242,10 @@ export function HelpSheet({ open, onClose, card, step, stepIndex }: HelpSheetPro
                   className={
                     'flex flex-col items-center gap-1 rounded-xl border px-1.5 py-2.5 text-center transition-colors ' +
                     (active
-                      ? 'border-amber bg-amber-soft text-amber shadow-sm ring-2 ring-amber/20'
+                      ? 'border-amber-border bg-amber-soft text-amber shadow-sm ring-2 ring-amber/20'
                       : done
                         ? 'border-green/40 bg-green-soft/70 text-green-deep'
-                        : 'border-line bg-surface text-muted')
+                        : 'border-progress-todo bg-surface text-muted')
                   }
                 >
                   <span className="text-[11px] font-semibold tracking-wide">{stage.tag}</span>

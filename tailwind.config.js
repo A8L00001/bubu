@@ -6,37 +6,49 @@ const shadowMd =
 const shadowLg =
   '0 2px 4px -2px rgba(74, 63, 44, 0.06), 0 24px 48px -28px rgba(74, 63, 44, 0.32)';
 
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        paper: '#FAF6EE',
-        surface: '#FFFDF8',
-        note: '#F5EDDF',
-        'paper-deep': '#F1E9DB',
-        ink: '#2B2A26',
-        muted: '#5C5A50',
-        line: '#E9E1D3',
-        'line-strong': '#DACFBD',
+        paper: v('paper'),
+        surface: v('surface'),
+        note: v('note'),
+        'paper-deep': v('paper-deep'),
+        ink: v('ink'),
+        muted: v('muted'),
+        line: v('line'),
+        'line-strong': v('line-strong'),
+        'control-border': v('control-border'),
+        'progress-todo': v('progress-todo'),
+        peach: v('peach'),
         green: {
-          DEFAULT: '#3F6B50',
-          deep: '#31543F',
-          mid: '#59836B',
-          soft: '#EAF1E7',
-          tint: '#F2F6EF',
+          DEFAULT: v('green'),
+          deep: v('green-deep'),
+          mid: v('green-mid'),
+          soft: v('green-soft'),
+          tint: v('green-tint'),
+          200: v('green-200'),
         },
+        'on-green': v('on-green'),
         amber: {
-          DEFAULT: '#7A5314',
-          deep: '#63420E',
-          soft: '#FBF0DD',
-          line: '#E3C98F',
+          DEFAULT: v('amber'),
+          deep: v('amber-deep'),
+          soft: v('amber-soft'),
+          line: v('amber-line'),
+          border: v('amber-border'),
+          hover: v('amber-hover'),
         },
         rose: {
-          DEFAULT: '#8F3B32',
-          soft: '#FAECE9',
-          line: '#E7C6C0',
+          DEFAULT: v('rose'),
+          soft: v('rose-soft'),
+          line: v('rose-line'),
         },
+      },
+      borderWidth: {
+        1.5: '1.5px',
       },
       fontFamily: {
         sans: [

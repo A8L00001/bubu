@@ -16,7 +16,7 @@ export function TextSizeButton({ className = '' }: { className?: string }) {
       aria-label={`字号：${label}。点击切换`}
       title="切换字号"
       className={
-        'inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 text-[13px] font-medium text-muted transition-colors hover:border-green/30 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green/40 ' +
+        'inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-1.5 border-control-border bg-surface px-3 text-[13px] font-medium text-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green/40 ' +
         className
       }
     >

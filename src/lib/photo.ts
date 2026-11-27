@@ -53,11 +53,14 @@ export async function fileToPhoto(file: File): Promise<string> {
   }
 
   let smallest = '';
+  const surface = getComputedStyle(document.documentElement)
+    .getPropertyValue('--surface')
+    .trim();
   for (const tier of TIERS) {
     const scale = Math.min(1, tier.maxDimension / Math.max(width, height));
     canvas.width = Math.max(1, Math.round(width * scale));
     canvas.height = Math.max(1, Math.round(height * scale));
-    context.fillStyle = '#FFFFFF';
+    context.fillStyle = `rgb(${surface})`;
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.drawImage(image, 0, 0, canvas.width, canvas.height);
     smallest = canvas.toDataURL('image/jpeg', tier.quality);

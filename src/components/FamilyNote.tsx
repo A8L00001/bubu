@@ -21,14 +21,14 @@ export function FamilyNote({
     <section
       className={cx(
         'overflow-hidden rounded-card border shadow-sm',
-        green ? 'border-green/25 bg-green-soft/70' : 'border-line bg-surface',
+        green ? 'border-green-200 border-l-4 border-l-green bg-green-soft' : 'border-line bg-surface',
         className,
       )}
     >
       <div
         className={cx(
           'flex items-center gap-2 border-b px-5 py-3',
-          green ? 'border-green/20 bg-green-soft' : 'border-line bg-note',
+          green ? 'border-green-200 bg-green-soft' : 'border-line bg-peach/40',
         )}
       >
         {icon ? <span className="shrink-0 text-green">{icon}</span> : null}

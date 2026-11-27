@@ -89,8 +89,8 @@ export function ElderPreview({
         ) : null}
 
         <p className="mt-3 text-[21px] font-semibold leading-snug text-ink">{stepTitle}</p>
-        <div className="mt-3 overflow-hidden rounded-lg border border-line bg-surface">
-          <p className="border-b border-line bg-note px-3 py-1.5 text-[12px] font-medium text-green">
+        <div className="mt-3 overflow-hidden rounded-lg border border-green-200 border-l-4 border-l-green bg-green-soft">
+          <p className="border-b border-green-200 bg-green-soft px-3 py-1.5 text-[12px] font-medium text-green-deep">
             这一步要做什么
           </p>
           <p className="px-3 py-2.5 text-[16px] leading-[1.65] text-ink">{stepHint}</p>
@@ -130,10 +130,10 @@ export function ElderPreview({
         ) : null}
 
         <div className="mt-4 space-y-2" aria-hidden="true">
-          <div className="flex min-h-[52px] items-center justify-center rounded-xl bg-green px-4 text-[17px] font-semibold text-white shadow-button">
+          <div className="flex min-h-[52px] items-center justify-center rounded-xl border border-1.5 border-control-border bg-green px-4 text-[17px] font-semibold text-white shadow-button">
             做完了，下一步
           </div>
-          <div className="flex min-h-[44px] items-center justify-center rounded-xl border border-amber-line bg-amber-soft px-4 text-[15px] font-medium text-amber">
+          <div className="flex min-h-[44px] items-center justify-center rounded-xl border border-1.5 border-amber-border bg-amber-soft px-4 text-[15px] font-semibold text-amber">
             卡住了？需要帮助
           </div>
         </div>

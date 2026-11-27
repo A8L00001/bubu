@@ -1,4 +1,12 @@
 import fs from 'node:fs';
+import { spawnSync } from 'node:child_process';
+
+const contrast = spawnSync(process.execPath, ['scripts/check-contrast.ts'], { encoding: 'utf8' });
+if (contrast.status !== 0) {
+  console.error(contrast.stdout + contrast.stderr);
+  process.exit(1);
+}
+console.log('verify:contrast 前置检查通过');
 import os from 'node:os';
 import path from 'node:path';
 import { chromium } from 'playwright-core';

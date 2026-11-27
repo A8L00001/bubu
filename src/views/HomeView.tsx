@@ -41,14 +41,14 @@ function RoleEntry({
       className={cx(
         'group flex min-h-[88px] items-center gap-4 rounded-card border p-4 shadow-sm transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green/40 focus-visible:ring-offset-2 focus-visible:ring-offset-paper active:scale-[0.99] sm:p-5',
         primary
-          ? 'border-green bg-green text-white shadow-button hover:bg-green-deep'
-          : 'border-line-strong bg-surface text-ink hover:-translate-y-0.5 hover:border-green/40 hover:shadow-md',
+          ? 'border border-1.5 border-control-border bg-green text-white shadow-button hover:bg-green-deep'
+          : 'border border-1.5 border-control-border bg-surface text-ink hover:-translate-y-0.5 hover:shadow-md',
       )}
     >
       <span
         className={cx(
           'grid h-12 w-12 shrink-0 place-items-center rounded-control',
-          primary ? 'bg-white/15 text-white' : 'bg-green-soft text-green',
+          primary ? 'bg-surface/15 text-white' : 'bg-green-soft text-green',
         )}
       >
         {icon}
@@ -60,7 +60,7 @@ function RoleEntry({
         <span
           className={cx(
             'mt-1 block text-[15px] leading-relaxed',
-            primary ? 'text-white/95' : 'text-muted',
+            primary ? 'text-on-green' : 'text-muted',
           )}
         >
           {description}
@@ -208,7 +208,23 @@ export function HomeView() {
           <div>
             <h1 className="text-balance text-[40px] font-semibold leading-[1.15] tracking-tight text-ink sm:text-[56px]">
               这次，
-              <span className="font-extrabold tracking-[-0.02em] text-green">我自己来</span>
+              <span className="relative inline font-extrabold tracking-[-0.02em] text-green">
+                我自己来
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 200 12"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  className="absolute -bottom-2 left-0 h-[10px] w-full text-peach"
+                >
+                  <path
+                    d="M3 8 C 40 4, 70 10, 105 7 S 160 4, 197 8"
+                    stroke="currentColor"
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
             </h1>
             <p className="mt-4 max-w-xl text-pretty text-[18px] leading-[1.8] text-muted sm:text-[19px]">
               <span className="whitespace-nowrap">不是替父母完成事情</span>，
@@ -384,7 +400,7 @@ export function HomeView() {
             rows={8}
             maxLength={MAX_TEMPLATE_TEXT_LENGTH}
             placeholder={RECEIVE_PLACEHOLDER}
-            className="w-full rounded-xl border border-line bg-surface px-4 py-3 text-[17px] leading-relaxed text-ink placeholder:text-muted/50 focus:border-green focus:outline-none focus:ring-2 focus:ring-green/20"
+            className="w-full rounded-xl border border-1.5 border-control-border bg-surface px-4 py-3 text-[17px] leading-relaxed text-ink placeholder:text-muted/50 focus:border-green focus:outline-none focus:ring-2 focus:ring-green/20"
           />
           {receiveError ? (
             <p

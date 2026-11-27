@@ -96,7 +96,7 @@ export function RunDoneView({ cardId, recordId, navigate }: RunDoneViewProps) {
   };
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-5 pb-12 pt-5 sm:px-6 sm:pt-8">
+    <div className="elder-theme mx-auto flex min-h-dvh w-full max-w-xl flex-col px-5 pb-12 pt-5 sm:px-6 sm:pt-8">
       <header className="flex items-center justify-between">
         <button
           type="button"
@@ -195,7 +195,7 @@ export function RunDoneView({ cardId, recordId, navigate }: RunDoneViewProps) {
                     onClick={() => chooseFeeling(option.value)}
                     aria-pressed={selected}
                     className={
-                      'flex min-h-[72px] w-full items-center justify-between gap-3 rounded-control border px-5 py-3 text-left text-[19px] font-medium shadow-sm transition-[border-color,background-color,box-shadow,transform] duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green/40 active:scale-[0.99] ' +
+                      'flex min-h-[72px] w-full items-center justify-between gap-3 rounded-control border border-1.5 border-control-border px-5 py-3 text-left text-[19px] font-medium shadow-sm transition-[border-color,background-color,box-shadow,transform] duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green/40 active:scale-[0.99] ' +
                       (selected
                         ? 'border-green bg-green-soft/60 text-ink ring-1 ring-green/30'
                         : 'border-line bg-surface text-ink hover:-translate-y-0.5 hover:border-green/35 hover:shadow-md')
@@ -241,7 +241,7 @@ export function RunDoneView({ cardId, recordId, navigate }: RunDoneViewProps) {
                     onClick={() => toggleDifficulty(index)}
                     aria-pressed={selected}
                     className={
-                      'flex min-h-[56px] items-center gap-2.5 rounded-xl border px-4 py-3 text-left text-[17px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green/40 ' +
+                      'flex min-h-[56px] items-center gap-2.5 rounded-xl border border-1.5 border-control-border px-4 py-3 text-left text-[17px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green/40 ' +
                       (selected
                         ? 'border-amber bg-amber-soft/50 text-ink'
                         : 'border-line bg-surface text-ink hover:border-green/30')

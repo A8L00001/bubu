@@ -93,7 +93,7 @@ export function ImportTemplateSheet({ open, onClose, onImported }: ImportTemplat
           rows={10}
           maxLength={MAX_TEMPLATE_TEXT_LENGTH}
           placeholder={PLACEHOLDER}
-          className="w-full rounded-xl border border-line bg-surface px-4 py-3 text-[15px] leading-relaxed text-ink placeholder:text-muted/50 focus:border-green focus:outline-none focus:ring-2 focus:ring-green/20"
+          className="w-full rounded-xl border border-1.5 border-control-border bg-surface px-4 py-3 text-[15px] leading-relaxed text-ink placeholder:text-muted/50 focus:border-green focus:outline-none focus:ring-2 focus:ring-green/20"
         />
         {error ? (
           <p role="alert" className="rounded-xl border border-rose-line bg-rose-soft px-3.5 py-3 text-[14px] text-rose">

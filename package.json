@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "verify:ui": "node scripts/verify-ui.mjs",
-    "verify:pwa": "node scripts/verify-pwa.mjs"
+    "verify:pwa": "node scripts/verify-pwa.mjs",
+    "verify:contrast": "node scripts/check-contrast.ts"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

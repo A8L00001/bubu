@@ -1,4 +1,5 @@
 import { chromium } from 'playwright-core';
+import { runContrastCheck } from './check-contrast.ts';
 
 const BASE = process.env.BASE_URL ?? 'http://localhost:5173';
 const CHROME =
@@ -7,51 +8,10 @@ const CHROME =
 const errors = [];
 const notes = [];
 
-// ---- 对比度（WCAG 2.x 相对亮度） ----
-function channel(c) {
-  c = c / 255;
-  return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
-}
-function lum(hex) {
-  const n = parseInt(hex.slice(1), 16);
-  return (
-    0.2126 * channel((n >> 16) & 255) +
-    0.7152 * channel((n >> 8) & 255) +
-    0.0722 * channel(n & 255)
-  );
-}
-function mix(fg, alpha, bg) {
-  const f = parseInt(fg.slice(1), 16);
-  const b = parseInt(bg.slice(1), 16);
-  const c = (sh) =>
-    Math.round(alpha * ((f >> sh) & 255) + (1 - alpha) * ((b >> sh) & 255));
-  return `#${((c(16) << 16) | (c(8) << 8) | c(0)).toString(16).padStart(6, '0')}`;
-}
-function ratio(fg, bg) {
-  const a = lum(fg);
-  const b = lum(bg);
-  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-}
-const PAIRS = [
-  ['正文 ink / paper', '#2B2A26', '#FAF6EE', 4.5],
-  ['正文 ink / surface', '#2B2A26', '#FFFDF8', 4.5],
-  ['辅助 muted / paper', '#5C5A50', '#FAF6EE', 4.5],
-  ['辅助 muted / surface', '#5C5A50', '#FFFDF8', 4.5],
-  ['白 / 绿按钮', '#FFFFFF', '#3F6B50', 4.5],
-  ['白90% / 绿按钮', mix('#FFFFFF', 0.9, '#3F6B50'), '#3F6B50', 4.5],
-  ['深绿 / 浅绿', '#31543F', '#EAF1E7', 4.5],
-  ['amber / amber-soft', '#7A5314', '#FBF0DD', 4.5],
-  ['amber / paper', '#7A5314', '#FAF6EE', 4.5],
-  ['rose / surface', '#8F3B32', '#FFFDF8', 4.5],
-  ['white / green-deep', '#FFFFFF', '#31543F', 4.5],
-  ['ink80 / 信任条白底', mix('#2B2A26', 0.8, '#FFFDF8'), '#FFFDF8', 4.5],
-];
-for (const [name, fg, bg, min] of PAIRS) {
-  const r = ratio(fg, bg);
-  const line = `${name}: ${r.toFixed(2)}:1`;
-  if (r < min) errors.push(`对比度不足 ${line}（要求 ≥ ${min}:1）`);
-  else notes.push(line);
-}
+// ---- 对比度（WCAG 2.x，令牌源 src/index.css，见 check-contrast.ts） ----
+const contrast = runContrastCheck();
+for (const line of contrast.lines) notes.push(line);
+for (const failure of contrast.failures) errors.push(`对比度不足 ${failure}`);
 
 // ---- 浏览器行为检查 ----
 const browser = await chromium.launch({ executablePath: CHROME, headless: true });

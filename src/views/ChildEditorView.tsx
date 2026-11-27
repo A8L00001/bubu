@@ -670,7 +670,7 @@ export function ChildEditorView({ cardId, navigate }: ChildEditorViewProps) {
               {form.prepItems.map((item) => (
                 <li
                   key={item}
-                  className="flex items-center justify-between gap-1 rounded-lg border border-line bg-paper/60 py-1.5 pl-3 pr-1.5 text-[14px] text-ink"
+                  className="flex items-center justify-between gap-1 rounded-lg border border-1.5 border-control-border bg-paper/60 py-1.5 pl-3 pr-1.5 text-[14px] text-ink"
                 >
                   {item}
                   <button
@@ -901,7 +901,7 @@ export function ChildEditorView({ cardId, navigate }: ChildEditorViewProps) {
                       ) : (
                         <label
                           htmlFor={`step-${step.id}-photo`}
-                          className="flex min-h-24 w-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-line bg-surface px-4 text-[13px] font-medium text-muted transition-colors hover:border-green/40 hover:text-ink focus-within:ring-2 focus-within:ring-green/40"
+                          className="flex min-h-24 w-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-1.5 border-dashed border-control-border bg-surface px-4 text-[13px] font-medium text-muted transition-colors hover:border-green/40 hover:text-ink focus-within:ring-2 focus-within:ring-green/40"
                         >
                           <ImagePlus size={18} aria-hidden="true" />
                           {photoBusy.includes(step.id) ? '正在处理照片…' : '添加照片'}
