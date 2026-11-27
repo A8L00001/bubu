@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+    scroll-padding-top: 6.5rem;
+    scroll-padding-bottom: calc(9rem + env(safe-area-inset-bottom));
+  }
+
+  input,
+  textarea,
+  select,
+  [tabindex='-1'] {
+    scroll-margin-top: 6.5rem;
+    scroll-margin-bottom: calc(9rem + env(safe-area-inset-bottom));
+  }
+
+  body {
+    @apply min-h-dvh bg-paper font-sans text-ink antialiased;
+    background-image: radial-gradient(
+      110% 90% at 100% 100%,
+      rgba(63, 107, 80, 0.05) 0%,
+      rgba(63, 107, 80, 0) 60%
+    );
+  }
+
+  svg.lucide {
+    stroke-width: 1.5;
+  }
+
+  :where(button, a, input, textarea, select) {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background-color: #e3ecdf;
+    color: #2b2a26;
+  }
+}
+
+@layer components {
+  .elder-title {
+    font-size: calc(clamp(2.25rem, 9vw, 2.5rem) * var(--elder-scale, 1));
+    @apply font-semibold leading-[1.26] tracking-tight;
+  }
+
+  .elder-body {
+    font-size: calc(1.3rem * var(--elder-scale, 1));
+    @apply leading-[1.7];
+  }
+
+  .elder-copy {
+    font-size: calc(21px * var(--elder-scale, 1));
+    line-height: 1.7;
+  }
+
+  .elder-subcopy {
+    font-size: calc(18px * var(--elder-scale, 1));
+    line-height: 1.65;
+  }
+
+  .elder-card-title {
+    font-size: calc(25px * var(--elder-scale, 1));
+    font-weight: 600;
+  }
+
+  .pb-safe {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .pt-safe {
+    padding-top: max(0.75rem, env(safe-area-inset-top));
+  }
+
+  .rise {
+    animation: rise 240ms ease-out both;
+  }
+
+  .stagger > * {
+    animation: rise 240ms ease-out both;
+  }
+
+  .stagger > *:nth-child(2) {
+    animation-delay: 40ms;
+  }
+
+  .stagger > *:nth-child(3) {
+    animation-delay: 80ms;
+  }
+
+  .stagger > *:nth-child(4) {
+    animation-delay: 120ms;
+  }
+
+  .stagger > *:nth-child(5) {
+    animation-delay: 160ms;
+  }
+
+  .stagger > *:nth-child(6) {
+    animation-delay: 200ms;
+  }
+
+  .demo-step {
+    animation: demo-step 380ms ease-out both;
+  }
+
+  .done-check {
+    animation: done-pop 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .done-check circle {
+    stroke-dasharray: 166;
+    stroke-dashoffset: 166;
+    animation: done-draw 480ms ease-out 60ms forwards;
+  }
+
+  .done-check path {
+    stroke-dasharray: 40;
+    stroke-dashoffset: 40;
+    animation: done-draw 320ms ease-out 300ms forwards;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes demo-step {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes done-pop {
+  0% {
+    transform: scale(0.82);
+  }
+  60% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes done-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .done-check circle,
+  .done-check path {
+    stroke-dashoffset: 0;
+  }
+}
