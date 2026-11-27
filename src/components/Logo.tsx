@@ -18,7 +18,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
           compact ? 'text-[17px]' : 'text-[19px]',
         )}
       >
-        这次我自己来
+        步步卡
       </span>
     </span>
   );

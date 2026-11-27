@@ -32,7 +32,7 @@ describe('PWA 配置', () => {
   };
 
   it('manifest 满足安装所需字段', () => {
-    expect(manifest.name).toBe('这次我自己来');
+    expect(manifest.name).toBe('步步卡 · 这次我自己来');
     expect(manifest.short_name).toBeTruthy();
     expect(manifest.start_url).toBe('./#/');
     expect(manifest.scope).toBe('./');

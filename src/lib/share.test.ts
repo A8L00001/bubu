@@ -103,7 +103,7 @@ describe('shared template', () => {
     '准备',
     '步骤',
     '完成',
-    '【这次我自己来 · 行动卡模板】',
+    '【步步卡 · 行动卡模板】',
     '【仅作事务提醒，不含医疗建议，也不代表真实医院流程。分享前请确认没有个人信息。】',
   ])('preserves closing text %s when round-tripping with BOM and CRLF', (closing) => {
     const { template } = buildSharedTemplate({ ...demo, closing });
@@ -141,7 +141,7 @@ describe('shared template', () => {
 
   it('accepts templates with minimal hints and CRLF line endings', () => {
     const text = [
-      '\uFEFF【这次我自己来 · 行动卡模板】',
+      '\uFEFF【步步卡 · 行动卡模板】',
       '标题：去银行取钱',
       '用途：取一点现金。',
       '准备：',

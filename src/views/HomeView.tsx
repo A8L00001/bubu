@@ -105,7 +105,7 @@ const HELP_LEVELS = [
 
 const RECEIVE_PLACEHOLDER = `把家人发来的文字模板粘贴到这里，例如：
 
-【这次我自己来 · 行动卡模板】
+【步步卡 · 行动卡模板】
 标题：去医院复诊
 用途：……
 准备：

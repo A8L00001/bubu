@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { deleteCard, listCards } from '../../lib/storage';
 import { ImportTemplateSheet } from './ImportTemplateSheet';
 
-const templateText = '【这次我自己来 · 行动卡模板】\n标题：去银行办事\n步骤：\n1. 到窗口取号\n   提示：先找取号机';
+const templateText = '【步步卡 · 行动卡模板】\n标题：去银行办事\n步骤：\n1. 到窗口取号\n   提示：先找取号机';
 
 beforeEach(() => {
   window.localStorage.clear();

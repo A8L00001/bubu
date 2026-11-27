@@ -43,7 +43,7 @@ export default function App() {
   const [storageAvailable] = useState(() => isStorageAvailable());
 
   useEffect(() => {
-    document.title = `${titleFor(route)} · 这次我自己来`;
+    document.title = `${titleFor(route)} · 步步卡`;
     const frame = window.requestAnimationFrame(() => window.scrollTo(0, 0));
     return () => window.cancelAnimationFrame(frame);
   }, [route]);

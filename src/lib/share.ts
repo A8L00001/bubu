@@ -55,7 +55,7 @@ export function buildSharedTemplate(card: ActionCard): {
   return { template, redactedCount };
 }
 
-const TEMPLATE_HEADER = '【这次我自己来 · 行动卡模板】';
+const TEMPLATE_HEADER = '【步步卡 · 行动卡模板】';
 const DISCLAIMER = '【仅作事务提醒，不含医疗建议，也不代表真实医院流程。分享前请确认没有个人信息。】';
 
 export function serializeTemplate(template: SharedTemplate): string {
